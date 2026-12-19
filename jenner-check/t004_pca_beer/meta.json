@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_pca_beer",
+  "source_file": "pachong1/SAS-Programs/96.PCA-Beer.sas",
+  "source_blob_sha": "004b4c0a9a886069861bc33eab46cea4f345d004",
+  "source_commit": "ab5a6a4d399d51a11d866fc1b301aae2df3a2d6a",
+  "notes": "Original script unmodified; its inline data and seeds are used as written; autoexec only caps input rows."
+}

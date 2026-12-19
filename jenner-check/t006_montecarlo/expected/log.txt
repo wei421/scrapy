@@ -1,0 +1,335 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          options formdlim='-' pageno=min nodate;
+NOTE: Option FORMDLIM changed to -.
+NOTE: Option PAGENO changed to MIN.
+4          DATA normal1; drop obs I;
+5          do obs=1 to 100000;
+6          array Ys[25] Y1-Y25;
+7          do I = 1 to 25;
+8          Ys[I]=100+15*NORMAL(0);
+9          end; output; end;
+10         proc univariate plot normal; var Y1;
+
+NOTE: The data set WORK.NORMAL1 has 1000 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           1.01 seconds
+      cpu time            1.01 seconds
+      
+
+11         title 'One Sample of 100,000 scores from Normal Distribution'; run;
+NOTE: There were 100 observations read from the data set WORK.NORMAL1.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.14 seconds
+      
+
+12         run;
+13         *************************************************************************;
+14         data normal2; set normal1;
+15         mean9 = mean(of Y1-Y9);     mean25 = mean(of Y1-Y25);
+16         std9 = std(of Y1-Y9);      std25=std(of Y1-Y25);
+17         var9 = std9*std9;      var25 = std25*std25;
+18         Z9 = (mean9 - 100)/5;      Z25 = (mean25 - 100)/3;
+19         T9 = (mean9 - 100)/(std9/3);     T25 = (mean25 - 100)/(std25/5);
+20         Type1_N9 = 'No ';
+21         If ABS(T9)GE 2.306 then Type1_N9 = 'Yes';
+22         Type1_N25 = 'No ';
+23         If ABS(T25)GE 2.064 then Type1_N25 = 'Yes';
+24         proc freq; tables Type1_N9 Type1_N25;
+
+NOTE: There were 100 observations read from the data set WORK.NORMAL1.
+NOTE: The data set WORK.NORMAL2 has 100 observations and 37 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+25         title 'Frequency of Type I Errors';
+26         proc univariate noprint;
+NOTE: There were 100 observations read from the data set WORK.NORMAL2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+27         output out=normal3
+28          mean=mean_mean9 mean_var9 mean_std9 mean_Z9 mean_T9
+29          mean=mean_mean25 mean_var25 mean_std25 mean_Z25 mean_T25
+30          median=med_mean9 med_var9 med_std9 med_Z9 med_T9
+31          median=med_mean25 med_var25 med_std25 med_Z25 med_T25
+32          std=std_mean9 std_var9 std_std9 std_Z9 std_T9
+33          std=std_mean25 std_var25 std_std25 std_Z25 std_T25
+34          skewness=g1_mean9 g1_var9 g1_std9 g1_Z9 g1_T9
+35          skewness=g1_mean25 g1_var25 g1_std25 g1_Z25 g1_T25
+36          kurtosis=g2_mean9 g2_var9 g2_std9 g2_Z9 g2_T9
+37          kurtosis=g2_mean25 g2_var25 g2_std25 g2_Z25 g2_T25
+38          min=min_mean9 min_var9 min_std9 min_Z9 min_T9
+39          min=min_mean25 min_var25 min_std25 min_Z25 min_T25
+40          max=max_mean9 max_var9 max_std9 max_Z9 max_T9
+41          max=max_mean25 max_var25 max_std25 max_Z25 max_T25;
+42         var mean9 var9 std9 Z9 T9 mean25 var25 std25 Z25 T25; run;
+NOTE: There were 100 observations read from the data set WORK.NORMAL2.
+NOTE: The data set WORK.NORMAL3 has 1 observations and 70 variables.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         *************************************************************************;
+44         data normal4; set normal3;
+45         proc print; var mean_mean9 med_mean9 std_mean9 g1_mean9 g2_mean9 min_mean9 max_mean9;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL3.
+NOTE: The data set WORK.NORMAL4 has 1 observations and 70 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+46         title 'Normal Population, Distribution of Sample Means, N = 9';
+47         proc print; var mean_mean25 med_mean25 std_mean25 g1_mean25 g2_mean25 min_mean25 max_mean25;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48         title 'Normal Population, Distribution of Sample Means, N = 25';
+49         **;
+50         proc print; var mean_var9 med_var9 std_var9 g1_var9 g2_var9 min_var9 max_var9;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         title 'Normal Population, Distribution of Sample Variances, N = 9';
+52         proc print; var mean_var25 med_var25 std_var25 g1_var25 g2_var25 min_var25 max_var25;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         title 'Normal Population, Distribution of Sample Variances, N = 25';
+54         **;
+55         proc print; var mean_std9 med_std9 std_std9 g1_std9 g2_std9 min_std9 max_std9;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         title 'Normal Population, Distribution of Sample Standard Deviations, N = 9';
+57         proc print; var mean_std25 med_std25 std_std25 g1_std25 g2_std25 min_std25 max_std25;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58         title 'Normal Population, Distribution of Sample Standard Deviations, N = 25';
+59         **;
+60         proc print; var mean_Z9 med_Z9 std_Z9 g1_Z9 g2_Z9 min_Z9 max_Z9;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61         title 'Normal Population, Distribution of Z Test Statistic, N = 9';
+62         proc print; var mean_Z25 med_Z25 std_Z25 g1_Z25 g2_Z25 min_Z25 max_Z25;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         title 'Normal Population, Distribution of Z Test Statistic, N = 25';
+64         **;
+65         proc print; var mean_T9 med_T9 std_T9 g1_T9 g2_T9 min_T9 max_T9;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+66         title 'Normal Population, Distribution of T Test Statistic, N = 9';
+67         proc print; var mean_T25 med_T25 std_T25 g1_T25 g2_T25 min_T25 max_T25;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68         title 'Normal Population, Distribution of T Test Statistic, N = 25';
+69         run;
+
+NOTE: There were 1 observations read from the data set WORK.NORMAL4.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+70         *############################################################################;
+71         DATA skewed1; drop obs J;
+72         do obs=1 to 100000;
+73         array Xs[25] X1-X25;
+74         do J = 1 to 25;
+75         Xs[J]=100*RANEXP(0);
+76         end; output; end;
+77         run;
+
+NOTE: The data set WORK.SKEWED1 has 1000 observations and 25 variables.
+NOTE: DATA statement used (Total process time):
+      real time           2.12 seconds
+      cpu time            2.13 seconds
+      
+
+78         proc univariate plot normal; var X1;
+79         title 'One Sample of 100,000 scores from Exponential Distribution'; run;
+NOTE: There were 100 observations read from the data set WORK.SKEWED1.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+80         *************************************************************************;
+81         data skewed2; set skewed1;
+82         mean9 = mean(of X1-X9);     mean25 = mean(of X1-X25);
+83         Z9 = 3*(mean9 - 100)/100;      Z25 = (mean25 - 100)/20;
+84         std9 = std(of X1-X9);      std25=std(of X1-X25);
+85         T9 = (mean9 - 100)/(std9/3);     T25 = (mean25 - 100)/(std25/5);
+86         Type1_N9 = 'No ';
+87         If ABS(T9)GE 2.306 then Type1_N9 = 'Yes';
+88         Type1_N25 = 'No ';
+89         If ABS(T25)GE 2.064 then Type1_N25 = 'Yes';
+90         proc freq; tables Type1_N9 Type1_N25;
+
+NOTE: There were 100 observations read from the data set WORK.SKEWED1.
+NOTE: The data set WORK.SKEWED2 has 100 observations and 35 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+91         title 'Frequency of Type I Errors';
+92         proc univariate noprint;
+NOTE: There were 100 observations read from the data set WORK.SKEWED2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+93         output out=skewed3
+94          mean=mean_mean9 mean_std9 mean_Z9 mean_T9
+95          mean=mean_mean25 mean_std25 mean_Z25 mean_T25
+96          median=med_mean9 med_std9 med_Z9 med_T9
+97          median=med_mean25 med_std25 med_Z25 med_T25
+98          std=std_mean9 std_std9 std_Z9 std_T9
+99          std=std_mean25 std_std25 std_Z25 std_T25
+100         skewness=g1_mean9 g1_std9 g1_Z9 g1_T9
+101         skewness=g1_mean25 g1_std25 g1_Z25 g1_T25
+102         kurtosis=g2_mean9 g2_std9 g2_Z9 g2_T9
+103         kurtosis=g2_mean25 g2_std25 g2_Z25 g2_T25
+104         min=min_mean9 min_std9 min_Z9 min_T9
+105         min=min_mean25 min_std25 min_Z25 min_T25
+106         max=max_mean9 max_std9 max_Z9 max_T9
+107         max=max_mean25 max_std25 max_Z25 max_T25;
+108        var mean9 std9 Z9 T9 mean25 std25 Z25 T25;
+109         run;
+NOTE: There were 100 observations read from the data set WORK.SKEWED2.
+NOTE: The data set WORK.SKEWED3 has 1 observations and 56 variables.
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+110        *************************************************************************;
+111        proc print; var mean_mean9 med_mean9 std_mean9 g1_mean9 g2_mean9 min_mean9 max_mean9;
+112        title 'Exponential Population, Distribution of Sample Means, N = 9';
+113        proc print; var mean_mean25 med_mean25 std_mean25 g1_mean25 g2_mean25 min_mean25 max_mean25;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+114        title 'Exponential Population, Distribution of Sample Means, N = 25';
+115        **;
+116        proc print; var mean_std9 med_std9 std_std9 g1_std9 g2_std9 min_std9 max_std9;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+117        title 'Exponential Population, Distribution of Sample Standard Deviations, N = 9';
+118        proc print; var mean_std25 med_std25 std_std25 g1_std25 g2_std25 min_std25 max_std25;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+119        title 'Exponential Population, Distribution of Sample Standard Deviations, N = 25';
+120        **;
+121        proc print; var mean_Z9 med_Z9 std_Z9 g1_Z9 g2_Z9 min_Z9 max_Z9;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+122        title 'Exponential Population, Distribution of Z Test Statistic, N = 9';
+123        proc print; var mean_Z25 med_Z25 std_Z25 g1_Z25 g2_Z25 min_Z25 max_Z25;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+124        title 'Exponential Population, Distribution of Z Test Statistic, N = 25';
+125        **;
+126        proc print; var mean_T9 med_T9 std_T9 g1_T9 g2_T9 min_T9 max_T9;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+127        title 'Exponential Population, Distribution of T Test Statistic, N = 9';
+128        proc print; var mean_T25 med_T25 std_T25 g1_T25 g2_T25 min_T25 max_T25;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+129        title 'Exponential Population, Distribution of T Test Statistic, N = 25';
+130        run;
+
+NOTE: There were 1 observations read from the data set WORK.SKEWED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

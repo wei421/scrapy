@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T12:21:50.261783Z",
+  "_captured_run_id": "r_ca99a8f74ede476886e5226708c7b84d",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: Option PAGENO changed to MIN.",
+    "NOTE: Option FORMDLIM changed to -."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

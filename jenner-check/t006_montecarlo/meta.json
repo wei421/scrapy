@@ -1,0 +1,7 @@
+{
+  "bundle": "t006_montecarlo",
+  "source_file": "pachong1/SAS-Programs/87.MonteCarlo.sas",
+  "source_blob_sha": "5eada5cb6cfef0a9979a7aa4b5174418bb492117",
+  "source_commit": "ab5a6a4d399d51a11d866fc1b301aae2df3a2d6a",
+  "notes": "Original script unmodified; its inline data and seeds are used as written; autoexec only caps input rows."
+}

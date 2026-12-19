@@ -1,0 +1,72 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          * This program is used with between-subjects designs. It computes
+4          confidence intervals for effect size estimates.  To use the program one
+5          inputs at the top of the program:
+6               m--a vector of means
+7              sd--a vector of standard deviations
+8               n--a vector of sample size
+9            prob--the confidence level prior to the Bonferroni adjustment
+10         adjust--the number of contrats is a Bonferroni adjustment to the
+11                 confidence level is requested. Otherwise adjust=1
+12         In addition one inputs at the bottom of the program:
+13              c--a vector of contrast weights
+14         multiple contrasts can be entered. After each, type the code
+15         run ci;
+16         *Downloaded from James Algina's page at http://plaza.ufl.edu/algina/index.programs.html ;
+17         *************************************************************************************;
+18         proc iml;
+19         m={22.467 24.933 32.000};
+20         sd={7.001 8.288 6.938};
+21         v=sd##2;
+22         n={30 30 30};
+23         cl=.95;
+24         adjust=2;
+25         prob=cl;
+26         df=(n-j(1,ncol(n),1));
+27         pdf=df[,+];
+28         temp= df#v;
+29         pvar=temp[,+]/pdf;
+30         nn=diag(n);
+31         ni=inv(nn);
+32         print 'Vector of means:';
+33         print m;
+34         print 'Vector of standard deviations:';
+35         print sd;
+36         print 'Vector of sample sizes:';
+37         print n;
+38         print 'Confidence level before Bonferroni adjustment:';
+39         print cl;
+40         cl=1-(1-prob)/adjust;
+41         print 'Confidence level with Bonferroni adjustment:';
+42         print cl;
+43         print 'Pooled df:';
+44         print pdf;
+45         print 'Pooled variance:';
+46         print pvar;
+47         start CI;
+48         es=m*c`/sqrt(pvar);
+49         nchat=es/(sqrt(c*ni*c`));
+50         ncu=TNONCT(nchat,pdf,(1-prob)/(2*adjust));
+51         ncl=TNONCT(nchat,pdf,1-(1-prob)/(2*adjust));
+52         ll=(sqrt(c*ni*c`))*ncl;
+53         ul=(sqrt(c*ni*c`))*ncu;
+54         print 'Effect size:';
+55         print es;
+56         Print 'Estimated noncentrality parameter';
+57         print nchat;
+58         Print 'll is the lower limit of the CI and ul is the upper limit';
+59         print ll ul;
+60         finish;
+61         c={.5 .5 -1};
+62         run ci;
+63         c={1  -1  0};
+64         run ci;
+65         quit;
+
+NOTE: PROCEDURE IML used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

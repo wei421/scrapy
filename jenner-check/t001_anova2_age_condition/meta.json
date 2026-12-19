@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_anova2_age_condition",
+  "source_file": "pachong1/SAS-Programs/10.ANOVA2.sas",
+  "source_blob_sha": "201fa2d5e65c92cc17495d923f64422720707c57",
+  "source_commit": "ab5a6a4d399d51a11d866fc1b301aae2df3a2d6a",
+  "notes": "Original script unmodified; its inline data and seeds are used as written; autoexec only caps input rows."
+}

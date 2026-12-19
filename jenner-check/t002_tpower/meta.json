@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_tpower",
+  "source_file": "pachong1/SAS-Programs/124.tPower.sas",
+  "source_blob_sha": "bf1b6de88934b88a17a4d47d51f0692c8cc1824f",
+  "source_commit": "ab5a6a4d399d51a11d866fc1b301aae2df3a2d6a",
+  "notes": "Original script unmodified; its inline data and seeds are used as written; autoexec only caps input rows."
+}

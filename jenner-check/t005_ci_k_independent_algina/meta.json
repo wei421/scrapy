@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_ci_k_independent_algina",
+  "source_file": "pachong1/SAS-Programs/34.Conf-Interval-kIndependentSamples_Algina.sas",
+  "source_blob_sha": "f414180f3de915fe163a4fe005e3cb8864c9caa5",
+  "source_commit": "ab5a6a4d399d51a11d866fc1b301aae2df3a2d6a",
+  "notes": "Original script unmodified; its inline data and seeds are used as written; autoexec only caps input rows."
+}

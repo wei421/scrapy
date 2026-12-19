@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-19T12:21:42.267046Z",
+  "_captured_run_id": "r_8cfff6436ad341c78bc51c5bd08e6c29",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.ANOVA2 has 44 observations and 8 variables.",
+    "NOTE: DATA statement used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

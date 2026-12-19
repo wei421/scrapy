@@ -1,0 +1,22 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          options pageno=min nodate;
+NOTE: Option PAGENO changed to MIN.
+4          DATA BEER;
+5          INPUT COST SIZE ALCOHOL REPUTAT COLOR AROMA TASTE ses group; CARDS;
+27         ;
+
+NOTE: The data set WORK.BEER has 21 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+28         PROC FACTOR SIMPLE CORR MSA SCREE REORDER ROTATE=VARIMAX PREPLOT PLOT;
+29         var cost -- taste; run;
+NOTE: PROCEDURE FACTOR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,58 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          Data ANOVA2;
+4          Input A B Y A1 B1 B2 A1B1 A1B2;
+5          Cards;
+50         ;
+
+NOTE: The data set WORK.ANOVA2 has 44 observations and 8 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51         Proc Reg; Model Y = A1 B1 B2 A1B1 A1B2; run; quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         Proc Reg; Model Y = B1 B2 A1B1 A1B2; run; quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+53         Proc Reg; Model Y = A1 A1B1 A1B2; run; quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+54         Proc Reg; Model Y = A1 B1 B2; run; quit;
+NOTE: PROCEDURE REG used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55         Proc GLM; Class B A; Model Y = B|A; run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         Proc Freq; Tables B*A / norow nocol nopercent CHISQ; run;
+NOTE: There were 44 observations read from the data set WORK.ANOVA2.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         Proc GLM; Class A B; Model Y = A|B; run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+58

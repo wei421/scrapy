@@ -1,0 +1,357 @@
+                                 One Sample of 100,000 scores from Normal Distribution                                 1
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  Y1
+
+                                                        Moments
+
+                            N                         100    Sum Weights                100
+                            Mean               99.3282481    Sum Observations    9932.82481
+                            Std Deviation      15.6238136    Variance            244.103551
+                            Skewness            0.1454842    Kurtosis            -0.2237483
+                            Uncorrected SS     1010776.34    Corrected SS        24166.2515
+                            Coeff Variation    15.7294766    Std Error Mean      1.56238136
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean      99.3282     Std Deviation           15.62381
+                                 Median   101.5111     Variance               244.10355
+                                 Mode        .         Range                   80.94069
+                                                       Interquartile Range     23.47873
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  63.57491    Pr > |t|    <.0001
+                                    Sign           M        50    Pr >= |M|   <.0001
+                                    Signed Rank    S      2525    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.988937    Pr < W       0.5796
+                              Kolmogorov-Smirnov    D     0.070598    Pr > D      >0.1500
+                              Cramer-von Mises      W-Sq  0.061297    Pr > W-Sq   >0.2500
+                              Anderson-Darling      A-Sq  0.378590    Pr > A-Sq   >0.2500
+
+
+                                                Quantiles (Definition 5)
+ 
+                                                Level          Quantile
+
+                                                100% Max       144.1748
+                                                99%            139.9985
+                                                95%            124.6147
+                                                90%            119.5351
+                                                75% Q3         111.0222
+                                                50% Median     101.5111
+                                                25% Q1          87.5435
+                                                10%             78.2429
+                                                5%              75.2512
+                                                1%              67.3679
+                                                0% Min          63.2341
+
+
+                                                  Extreme Observations
+ 
+                                       ------Lowest-----        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                        63.2341       58         125.667       74
+                                        71.5018       84         126.283       59
+                                        72.7256       42         128.925       81
+                                        73.4971       61         135.822       53
+                                        74.1646       72         144.175       11
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                               Frequency of Type I Errors                                              2
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             Type1_N9    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             No                95       95.00            95        95.00
+                             Yes                5        5.00           100       100.00
+
+                                                                   Cumulative    Cumulative
+                             Type1_N25    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             No                 97       97.00            97        97.00
+                             Yes                 3        3.00           100       100.00
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                 Normal Population, Distribution of Sample Means, N = 9                                3
+
+                            mean_       med_       std_                               min_       max_
+                   Obs      mean9      mean9      mean9    g1_mean9    g2_mean9      mean9      mean9
+
+                    1     99.9372    100.069    4.32224    0.070204    -0.31340    90.1462    110.306
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Normal Population, Distribution of Sample Means, N = 25                                4
+
+                            mean_       med_       std_         g1_         g2_       min_       max_
+                   Obs     mean25     mean25     mean25      mean25      mean25     mean25     mean25
+
+                    1     99.9372    100.069    4.32224    0.070204    -0.31340    90.1462    110.306
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                               Normal Population, Distribution of Sample Variances, N = 9                              5
+
+                          mean_
+                 Obs       var9    med_var9    std_var9    g1_var9     g2_var9    min_var9    max_var9
+
+                  1     215.883     193.706     107.562    0.51409    -0.77268     59.1083     501.106
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Normal Population, Distribution of Sample Variances, N = 25                              6
+
+                            mean_       med_       std_                               min_       max_
+                   Obs      var25      var25      var25    g1_var25    g2_var25      var25      var25
+
+                    1     215.883    193.706    107.562     0.51409    -0.77268    59.1083    501.106
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                          Normal Population, Distribution of Sample Standard Deviations, N = 9                         7
+
+                          mean_
+                 Obs       std9    med_std9    std_std9    g1_std9     g2_std9    min_std9    max_std9
+
+                  1     14.2324     13.9175     3.66821    0.18422    -1.10311     7.68819     22.3854
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                         Normal Population, Distribution of Sample Standard Deviations, N = 25                         8
+
+                            mean_       med_       std_                               min_       max_
+                   Obs      std25      std25      std25    g1_std25    g2_std25      std25      std25
+
+                    1     14.2324    13.9175    3.66821     0.18422    -1.10311    7.68819    22.3854
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                               Normal Population, Distribution of Z Test Statistic, N = 9                              9
+
+                 Obs      mean_Z9      med_Z9     std_Z9       g1_Z9       g2_Z9      min_Z9     max_Z9
+
+                  1     -0.012554    0.013843    0.86445    0.070204    -0.31340    -1.97076    2.06129
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Normal Population, Distribution of Z Test Statistic, N = 25                             10
+
+                 Obs     mean_Z25     med_Z25    std_Z25      g1_Z25      g2_Z25     min_Z25    max_Z25
+
+                  1     -0.012554    0.013843    0.86445    0.070204    -0.31340    -1.97076    2.06129
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                               Normal Population, Distribution of T Test Statistic, N = 9                             11
+
+                Obs      mean_T9        med_T9     std_T9       g1_T9      g2_T9      min_T9     max_T9
+
+                 1     -.005207724    0.021316    1.04749    0.023537    0.82446    -3.07244    2.94251
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Normal Population, Distribution of T Test Statistic, N = 25                             12
+
+                Obs      mean_T25      med_T25    std_T25      g1_T25     g2_T25     min_T25    max_T25
+
+                 1     -.005207724    0.021316    1.04749    0.023537    0.82446    -3.07244    2.94251
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                               One Sample of 100,000 scores from Exponential Distribution                             13
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  X1
+
+                                                        Moments
+
+                            N                         100    Sum Weights                100
+                            Mean               96.4633844    Sum Observations    9646.33844
+                            Std Deviation       94.667542    Variance            8961.94351
+                            Skewness           2.17798611    Kurtosis            6.30576147
+                            Uncorrected SS     1817750.86    Corrected SS        887232.408
+                            Coeff Variation    98.1383171    Std Error Mean       9.4667542
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     96.46338     Std Deviation           94.66754
+                                 Median   69.60357     Variance                    8962
+                                 Mode       .          Range                  543.27956
+                                                       Interquartile Range     98.39229
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t   10.1897    Pr > |t|    <.0001
+                                    Sign           M        50    Pr >= |M|   <.0001
+                                    Signed Rank    S      2525    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.791598    Pr < W       <.0001
+                              Kolmogorov-Smirnov    D     0.156827    Pr > D      <0.0100
+                              Cramer-von Mises      W-Sq  0.864040    Pr > W-Sq   <0.0050
+                              Anderson-Darling      A-Sq  5.143138    Pr > A-Sq   <0.0050
+
+
+                                                Quantiles (Definition 5)
+ 
+                                               Level            Quantile
+
+                                               100% Max       543.675495
+                                               99%            489.189836
+                                               95%            269.109297
+                                               90%            198.558956
+                                               75% Q3         131.917997
+                                               50% Median      69.603571
+                                               25% Q1          33.525704
+                                               10%             12.479421
+                                               5%               6.686711
+                                               1%               2.017778
+                                               0% Min           0.395939
+
+
+                                                  Extreme Observations
+ 
+                                      ------Lowest------        -----Highest-----
+ 
+                                          Value      Obs           Value      Obs
+
+                                       0.395939       87         294.767       12
+                                       3.639617       62         297.358       66
+                                       4.367358       86         419.389       22
+                                       6.429449       46         434.704       21
+                                       6.495119       42         543.675        6
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                               Frequency of Type I Errors                                             14
+
+                                                   The FREQ Procedure
+
+                                                                  Cumulative    Cumulative
+                             Type1_N9    Frequency     Percent     Frequency      Percent
+                             -------------------------------------------------------------
+                             No                92       92.00            92        92.00
+                             Yes                8        8.00           100       100.00
+
+                                                                   Cumulative    Cumulative
+                             Type1_N25    Frequency     Percent     Frequency      Percent
+                             --------------------------------------------------------------
+                             No                 92       92.00            92        92.00
+                             Yes                 8        8.00           100       100.00
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Exponential Population, Distribution of Sample Means, N = 9                             15
+
+                            mean_       med_       std_                               min_       max_
+                   Obs      mean9      mean9      mean9    g1_mean9    g2_mean9      mean9      mean9
+
+                    1     97.1757    94.6089    30.8206     0.67595     0.34038    43.2459    187.376
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Exponential Population, Distribution of Sample Means, N = 25                            16
+
+                             mean_       med_       std_        g1_        g2_       min_       max_
+                    Obs     mean25     mean25     mean25     mean25     mean25     mean25     mean25
+
+                     1     97.1757    94.6089    30.8206    0.67595    0.34038    43.2459    187.376
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                       Exponential Population, Distribution of Sample Standard Deviations, N = 9                      17
+
+                           mean_
+                  Obs       std9    med_std9    std_std9    g1_std9    g2_std9    min_std9    max_std9
+
+                   1     92.5849     85.2680     43.1872    1.58510    3.13478     38.9466     255.332
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                       Exponential Population, Distribution of Sample Standard Deviations, N = 25                     18
+
+                            mean_       med_       std_                               min_       max_
+                   Obs      std25      std25      std25    g1_std25    g2_std25      std25      std25
+
+                    1     92.5849    85.2680    43.1872     1.58510     3.13478    38.9466    255.332
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                            Exponential Population, Distribution of Z Test Statistic, N = 9                           19
+
+                  Obs      mean_Z9      med_Z9     std_Z9      g1_Z9      g2_Z9      min_Z9     max_Z9
+
+                   1     -0.084729    -0.16173    0.92462    0.67595    0.34038    -1.70262    2.62129
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                            Exponential Population, Distribution of Z Test Statistic, N = 25                          20
+
+                  Obs     mean_Z25     med_Z25    std_Z25     g1_Z25     g2_Z25     min_Z25    max_Z25
+
+                   1     -0.084729    -0.16173    0.92462    0.67595    0.34038    -1.70262    2.62129
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                            Exponential Population, Distribution of T Test Statistic, N = 9                           21
+
+                 Obs     mean_T9      med_T9     std_T9       g1_T9       g2_T9      min_T9     max_T9
+
+                  1     -0.46612    -0.19939    1.20141    -0.66295    -0.38424    -3.57104    1.33649
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                            Exponential Population, Distribution of T Test Statistic, N = 25                          22
+
+                 Obs    mean_T25     med_T25    std_T25      g1_T25      g2_T25     min_T25    max_T25
+
+                  1     -0.46612    -0.19939    1.20141    -0.66295    -0.38424    -3.57104    1.33649
+

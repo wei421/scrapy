@@ -1,0 +1,148 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          *This program produces plots of the t-distributions for a given sample size
+4           under the null and alternate hypotheses. It also computes critical t-values for
+5           a pre-specified alpha. From Phil Wood, PSYSPARC GOPHER, minor mods by
+6           K. Wuensch.  PLAY AROUND WITH THE PARAMETERS IN THE LAST LINES OF THIS
+7           FILE TO OBSERVE THE EFFECTS THEREOF ON THE POWER OF A ONE-SAMPLE T-TEST
+8          *****************************************************************************;
+9          options nodate nonumber formdlim='-';
+NOTE: Option FORMDLIM changed to -.
+10         %macro tpower(alpha,df,nc); %let alpha=1-&alpha; %let df=&df-1;
+11         data calc; nc=sqrt(&df+1)*&nc;
+12         tcrit=tinv(&alpha,&df,0); power=1-probt(tcrit,&df,nc);
+13         alpha=&alpha;df=&df; output;
+14         proc print; var tcrit alpha df power;
+15         data tdist; df=&df; nc=sqrt(df+1)*&nc; keep x cumy df nc;
+16         do x=-5 to 5 by .1;  cumy=probt(x,df,0);  output;  end;
+17          x=.;cumy=.;output;
+18         do x=-5+nc to 5+nc by .1;  cumy=probt(x,df,nc); output;  end;
+19         data tdist;set tdist;  y=dif(cumy)/dif(x);  tcrit=tinv(&alpha,&df,0);
+20         symbol1 i=spline l=1; symbol2 i=spline l=2;
+21         proc gplot data=tdist;
+22          plot y*x;
+23         %mend tpower;
+24         /******************************************************************************;
+25         Put in your desired alpha, the sample size, and the mean difference for the
+26         alternate hypothesis (in standard deviation units) in the lines below. For
+27         example, the first line below assumes a two-tailed alpha of .05 (that's why I
+28         divided by two), a sample size of 10, and considers the alternative hypothesis
+29         that the mean of the population is .5;  In the second line I change the sample
+30         size to 20. In the third line I change the mean difference to .80 sd.  You can,
+31         of course, have more than three lines.
+32         ******************************************************************************/;
+33         Title 'N = 10, d = .5'; run;
+34         %tpower(.05/2,10,.50);run; quit;
+
+NOTE: The data set WORK.CALC has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CALC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.TDIST has 203 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 100 observations read from the data set WORK.TDIST.
+NOTE: The data set WORK.TDIST has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35         Title 'N = 20, d = .5'; run;
+36         %tpower(.05/2,20,.50);run; quit;
+
+NOTE: The data set WORK.CALC has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CALC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.TDIST has 203 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 100 observations read from the data set WORK.TDIST.
+NOTE: The data set WORK.TDIST has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+37         Title 'N = 20, d = .8';
+38         %tpower(.05/2,20,.80);run; quit;
+
+NOTE: The data set WORK.CALC has 1 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CALC.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: The data set WORK.TDIST has 203 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: There were 100 observations read from the data set WORK.TDIST.
+NOTE: The data set WORK.TDIST has 100 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

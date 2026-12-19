@@ -1,0 +1,221 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          ******* ANOVA2.sas ************;
+4          options pageno=min nodate formdlim='-';
+NOTE: Option PAGENO changed to MIN.
+NOTE: Option FORMDLIM changed to -.
+5          proc format; value rec 1='Counting' 2='Rhyming' 3='Adjective'
+6           4='Imagery' 5='Intentional'; value Age 1='Old' 2='Young';
+7          TITLE '2-WAY, EQUAL NS, INDEPENDENT SAMPLES ANOVA';
+8          title2 'Howell, 8th edition, page 415'; run;
+NOTE: Format REC has been output.
+NOTE: Format AGE has been output.
+NOTE: PROCEDURE FORMAT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+9          *** Create Macros for Confidence Interval for d ***;
+10         %macro CIt;
+11         d = t/sqrt(n1*n2/(n1+n2));
+12         ncp_lower = TNONCT(t,df,.975);
+13         ncp_upper = TNONCT(t,df,.025);
+14         d_lower = ncp_lower*sqrt((n1+n2)/(n1*n2));
+15         d_upper = ncp_upper*sqrt((n1+n2)/(n1*n2));
+16         output; run; proc print; var d d_lower d_upper; run;
+17         %mend CIt;
+18         DATA KLW;
+19         INPUT Age Condition; DO I=1 TO 10; INPUT Items @@; OUTPUT; END;
+20         format Condition rec. Age Age.; CARDS;
+41         ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.KLW has 100 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         ******************************************************************************;
+43         proc means NWAY noprint; class Age Condition; var Items;
+44          output out=klw2 mean= ;
+45         *set the default text height to value 2;
+46         GOPTIONS reset = global;
+47          goptions htext=2;
+48         *change text heights and axis widths;
+49         axis1  value=(h=1.3);
+50         axis2 label=(h=2.5) value=(h=1.75) width=2;
+51         proc gplot data=klw2;
+NOTE: GOPTIONS HTEXT=2.
+NOTE: There were 100 observations read from the data set WORK.KLW.
+NOTE: The data set WORK.KLW2 has 10 observations and 5 variables.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+52         symbol1 interpol=join width=4 value=triangle height=2 color=red;
+53         symbol2 interpol=join width=4 value=square height=2 color=green;
+54         plot Items*Condition=Age / vaxis=axis1 haxis=axis2;
+55         title 'Figure 1. Recall by Age and Condition';
+56         run; quit;
+NOTE: PROCEDURE GPLOT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         ******************************************************************************;
+58         PROC GLM data=klw; CLASS Age Condition;
+59          MODEL Items=Age|Condition / EFFECTSIZE alpha=0.1;
+60          means Age|Condition; MEANS Condition / REGWQ;
+61          LSMEANS Condition / PDIFF CL ALPHA=.05;
+62          LSMEANS Age*Condition / SLICE=Age; LSMEANS Age*Condition / SLICE=Condition;
+63          title 'Omnibus Analysis and Simple Main Effects Using Pooled Error'; run; quit;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           1.72 seconds
+      cpu time            1.72 seconds
+      
+
+64         ********************************************************************************
+65         Construct confidence interval for d, main effect of Age.
+66         *******************************************************************************;
+67         PROC TTEST data=klw; CLASS Age; VAR Items;
+68          title 'Comparing Oldsters with Youngsters'; run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.29 seconds
+      
+
+69         Data CI; t= 3.11; df = 98; n1 = 50; n2 = 50; %CIt
+70         ******************************************************************************;
+71         PROC SORT data=klw; BY Age;
+
+NOTE: The data set WORK.CI has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+72         PROC GLM data=klw; CLASS Condition; MODEL Items=Condition / EFFECTSIZE alpha=0.1; BY Age;
+NOTE: There were 100 observations read from the data set WORK.KLW.
+NOTE: The data set WORK.KLW has 100 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73         title 'Simple Main Effects of Recall Condition Using Individual Error Terms'; run;
+74         ******************************************************************************;
+75         PROC SORT data=klw; BY Condition;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.73 seconds
+      cpu time            0.73 seconds
+      
+
+76         PROC GLM data=klw; CLASS Age; MODEL Items=Age / EFFECTSIZE alpha=0.1; BY Condition;
+NOTE: There were 100 observations read from the data set WORK.KLW.
+NOTE: The data set WORK.KLW has 100 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+77         title 'Simple Main Effects of Age Using Individual Error Terms'; run;
+78          title2 'Counting'; run;
+79         Data CI; t= .678; df = 18; n1 = 10; n2 = 10; %CIt
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.27 seconds
+      cpu time            0.27 seconds
+      
+
+80          title2 'Rhyming'; run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: The data set WORK.CI has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+81         Data CI; t= .768; df = 18; n1 = 10; n2 = 10; %CIt
+82          title2 'Adjective'; run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+
+NOTE: The data set WORK.CI has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83         Data CI; t= 2.80; df = 18; n1 = 10; n2 = 10; %CIt
+84          title2 'Imagery'; run;
+
+NOTE: The data set WORK.CI has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+85         Data CI; t= 2.56; df = 18; n1 = 10; n2 = 10; %CIt
+86          title2 'Intentional'; run;
+
+NOTE: The data set WORK.CI has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+87         Data CI; t= 5.02; df = 18; n1 = 10; n2 = 10; %CIt
+88
+
+NOTE: The data set WORK.CI has 1 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+
+NOTE: There were 1 observations read from the data set WORK.CI.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

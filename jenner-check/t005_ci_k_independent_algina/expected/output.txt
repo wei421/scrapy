@@ -1,0 +1,67 @@
+                                                   The Jenner System             12:21 Saturday, December 19, 2026     1
+
+Vector of means:
+
+                m
+    22.467    24.933        32
+
+Vector of standard deviations:
+
+                sd
+     7.001     8.288     6.938
+
+Vector of sample sizes:
+
+                  n
+        30        30        30
+
+Confidence level before Bonferroni adjustment:
+
+       cl
+      0.95
+
+Confidence level with Bonferroni adjustment:
+
+      cl
+     0.975
+
+Pooled df:
+
+       pdf
+        87
+
+Pooled variance:
+
+   pvar
+ 55.280263
+
+Effect size:
+
+    es
+ -1.116331
+
+Estimated noncentrality parameter
+
+   nchat
+ -4.992385
+
+ll is the lower limit of the CI and ul is the upper limit
+
+        ll         ul
+         .          .
+
+Effect size:
+
+    es
+ -0.331671
+
+Estimated noncentrality parameter
+
+   nchat
+ -1.284558
+
+ll is the lower limit of the CI and ul is the upper limit
+
+        ll     ul
+         .  0.2507257
+

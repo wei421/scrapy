@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_lsanova2_effects_coding",
+  "source_file": "pachong1/SAS-Programs/69.LSANOVA2_Effects-Coding.sas",
+  "source_blob_sha": "2a860244141cb6994d64cf377cc3827c47e43cda",
+  "source_commit": "ab5a6a4d399d51a11d866fc1b301aae2df3a2d6a",
+  "notes": "Original script unmodified; its inline data and seeds are used as written; autoexec only caps input rows."
+}

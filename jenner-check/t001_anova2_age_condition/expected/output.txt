@@ -1,0 +1,1191 @@
+                                                                                                                       1
+
+PROC GPLOT Output
+Data: WORK.KLW2
+
+Variables: Age, Condition, _TYPE_, _FREQ_, Items
+
+       Age   Condition      _TYPE_      _FREQ_       Items
+----------  ----------  ----------  ----------  ----------
+         1           1           3          10           7
+         1           2           3          10         6.9
+         1           3           3          10          11
+         1           4           3          10        13.4
+         1           5           3          10          12
+         2           1           3          10         6.5
+         2           2           3          10         7.6
+         2           3           3          10        14.8
+         2           4           3          10        17.6
+         2           5           3          10        19.3
+
+Age: N=10, Min=1, Max=2, Mean=1.5000, Sum=15
+Condition: N=10, Min=1, Max=5, Mean=3.0000, Sum=30
+_TYPE_: N=10, Min=3, Max=3, Mean=3.0000, Sum=30
+_FREQ_: N=10, Min=10, Max=10, Mean=10.0000, Sum=100
+Items: N=10, Min=6.5, Max=19.3, Mean=11.6100, Sum=116.09999999999998
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Omnibus Analysis and Simple Main Effects Using Pooled Error                              2
+
+                                                   The GLM Procedure
+                                                Class Level Information                      
+
+                          Class        Levels  Values                                        
+                          ---------  --------  ----------------------------------------------
+                          Age               2  Old Young                                     
+                          Condition         5  Adjective Counting Imagery Intentional Rhyming
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Omnibus Analysis and Simple Main Effects Using Pooled Error                              3
+
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   9  1945.490000   216.165556     26.93    <.0001
+                        Error                  90   722.300000     8.025556                    
+                        Corrected Total        99  2667.790000                                 
+
+                                                 Overall Noncentrality          
+
+                                       Min Var Unbiased Estimate  228.02        
+                                       Low MSE Estimate           222.84        
+                                       90% Confidence Limits      (161.9,317.85)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.73       
+                                         Omega-Square           0.70       
+                                         90% Confidence Limits  (0.62,0.76)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.729252   24.40087  2.832941    11.61000
+
+                         Source               DF    Type I SS  Mean Square   F Value    Pr > F
+                         -------------  --------  -----------  -----------  --------  --------
+                         Age                   1   240.250000   240.250000     29.94    <.0001
+                         Condition             4  1514.940000   378.735000     47.19    <.0001
+                         Age*Condition         4   190.300000    47.575000      5.93    0.0003
+
+                                                Noncentrality Parameter                 
+
+                                                                   90% Confidence Limits
+                                                Min Var                                 
+                                               Unbiased   Low MSE                       
+                                Source         Estimate  Estimate                       
+                                -------------  --------  --------  ----------  ---------
+                                Age                28.3      27.6        13.6       52.3
+                                Condition           181       176         126        255
+                                Age*Condition      19.2      18.7        7.20       40.2
+
+                                             Total Variation Accounted For                 
+
+                                                                          Conservative
+                                                                      90% Confidence Limits
+                                           Semipartial   Semipartial                       
+                            Source          Eta-Square  Omega-Square                       
+                            -------------  -----------  ------------  ----------  ---------
+                            Age                 0.0901        0.0868      0.0198     0.1867
+                            Condition           0.5679        0.5542      0.4407     0.6335
+                            Age*Condition       0.0713        0.0591      0.0000     0.1324
+
+                                            Partial Variation Accounted For                
+
+                                                                      90% Confidence Limits
+                                               Partial       Partial                       
+                             Source         Eta-Square  Omega-Square                       
+                             -------------  ----------  ------------  ----------  ---------
+                             Age                0.2496        0.2244      0.1194     0.3435
+                             Condition          0.6771        0.6488      0.5579     0.7183
+                             Age*Condition      0.2085        0.1647      0.0671     0.2867
+
+                         Source               DF  Type III SS  Mean Square   F Value    Pr > F
+                         -------------  --------  -----------  -----------  --------  --------
+                         Age                   1   240.250000   240.250000     29.94    <.0001
+                         Condition             4  1514.940000   378.735000     47.19    <.0001
+                         Age*Condition         4   190.300000    47.575000      5.93    0.0003
+
+                                                Noncentrality Parameter                 
+
+                                                                   90% Confidence Limits
+                                                Min Var                                 
+                                               Unbiased   Low MSE                       
+                                Source         Estimate  Estimate                       
+                                -------------  --------  --------  ----------  ---------
+                                Age                28.3      27.6        13.6       52.3
+                                Condition           181       176         126        255
+                                Age*Condition      19.2      18.7        7.20       40.2
+
+                                             Total Variation Accounted For                 
+
+                                                                          Conservative
+                                                                      90% Confidence Limits
+                                           Semipartial   Semipartial                       
+                            Source          Eta-Square  Omega-Square                       
+                            -------------  -----------  ------------  ----------  ---------
+                            Age                 0.0901        0.0868      0.0198     0.1867
+                            Condition           0.5679        0.5542      0.4407     0.6335
+                            Age*Condition       0.0713        0.0591      0.0000     0.1324
+
+                                            Partial Variation Accounted For                
+
+                                                                      90% Confidence Limits
+                                               Partial       Partial                       
+                             Source         Eta-Square  Omega-Square                       
+                             -------------  ----------  ------------  ----------  ---------
+                             Age                0.2496        0.2244      0.1194     0.3435
+                             Condition          0.6771        0.6488      0.5579     0.7183
+                             Age*Condition      0.2085        0.1647      0.0671     0.2867
+
+                                                 Means for Effect: Age         
+
+                                         Level         Mean   Std Dev         N
+                                         --------  --------  --------  --------
+                                         Old       10.06000   4.00719        50
+                                         Young     13.16000   5.78654        50
+
+                                              Means for Effect: Condition       
+
+                                       Level            Mean   Std Dev         N
+                                       -----------  --------  --------  --------
+                                       Adjective    12.90000   3.53777        20
+                                       Counting      6.75000   1.61815        20
+                                       Imagery      15.50000   4.17385        20
+                                       Intentional  15.65000   4.90193        20
+                                       Rhyming       7.25000   2.02290        20
+
+                                            Means for Effect: Age*Condition        
+
+                                    Level                  Mean   Std Dev         N
+                                    -----------------  --------  --------  --------
+                                    Old*Adjective      11.00000   2.49444        10
+                                    Old*Counting        7.00000   1.82574        10
+                                    Old*Imagery        13.40000   4.50185        10
+                                    Old*Intentional    12.00000   3.74166        10
+                                    Old*Rhyming         6.90000   2.13177        10
+                                    Young*Adjective    14.80000   3.48967        10
+                                    Young*Counting      6.50000   1.43372        10
+                                    Young*Imagery      17.60000   2.59058        10
+                                    Young*Intentional  19.30000   2.66875        10
+                                    Young*Rhyming       7.60000   1.95505        10
+
+                                              Means for Effect: Condition       
+
+                                       Level            Mean   Std Dev         N
+                                       -----------  --------  --------  --------
+                                       Adjective    12.90000   3.53777        20
+                                       Counting      6.75000   1.61815        20
+                                       Imagery      15.50000   4.17385        20
+                                       Intentional  15.65000   4.90193        20
+                                       Rhyming       7.25000   2.02290        20
+
+                                Ryan-Einot-Gabriel-Welsch Multiple Range Test for Items
+
+                                  
+                                ------------------------  --------
+                                Alpha                         0.05
+                                Error Degrees of Freedom        90
+                                Error Mean Square         8.025556
+
+                                                       
+                                ---------------  --------  --------  --------  --------
+                                Number of Means         2         3         4         5
+                                Critical Range    2.11643   2.31476   2.34507   2.49393
+
+                              Means with the same letter are not significantly different.
+
+                              REGWQ Grouping      Mean         N  Condition  
+                              --------------  --------  --------  -----------
+                              A                15.6500        20  Intentional
+                              A                15.5000        20  Imagery    
+                              B                12.9000        20  Adjective  
+                              C                 7.2500        20  Rhyming    
+                              C                 6.7500        20  Counting   
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Omnibus Analysis and Simple Main Effects Using Pooled Error                              4
+
+                                                   The GLM Procedure
+                                                  Least Squares Means       
+
+                                                             Items    LSMEAN
+                                           Condition        LSMEAN    Number
+                                           -----------  ----------  --------
+                                           Adjective    12.9000000         1
+                                           Counting      6.7500000         2
+                                           Imagery      15.5000000         3
+                                           Intentional  15.6500000         4
+                                           Rhyming       7.2500000         5
+
+                                        Least Squares Means for effect Condition         
+                                          Pr > |t| for H0: LSMean(i)=LSMean(j)           
+                                                          
+                                               Dependent Variable: Items                 
+
+                               i/j              1         2         3         4         5
+                               --------  --------  --------  --------  --------  --------
+                               1                     <.0001    0.0047    0.0028    <.0001
+                               2           <.0001              <.0001    <.0001    0.5781
+                               3           0.0047    <.0001              0.8674    <.0001
+                               4           0.0028    <.0001    0.8674              <.0001
+                               5           <.0001    0.5781    <.0001    <.0001          
+
+                                        Least Squares Means for Effect Condition   
+
+                                                              95% Confidence Limits
+                                                       Items                       
+                                     Condition        LSMEAN                       
+                                     -----------  ----------  ----------  ---------
+                                     Adjective    12.9000000   11.641511  14.158489
+                                     Counting      6.7500000    5.491511   8.008489
+                                     Imagery      15.5000000   14.241511  16.758489
+                                     Intentional  15.6500000   14.391511  16.908489
+                                     Rhyming       7.2500000    5.991511   8.508489
+
+                                       Least Squares Means for Effect Condition                   
+
+                                                     95% Confidence Limits for LSMean(i)-LSMean(j)
+                                         Difference                                               
+                                            Between                                               
+                            i         j       Means                                               
+                     --------  --------  ----------  ----------------------  ---------------------
+                            1         2    6.150000                4.370228               7.929772
+                            1         3   -2.600000               -4.379772              -0.820228
+                            1         4   -2.750000               -4.529772              -0.970228
+                            1         5    5.650000                3.870228               7.429772
+                            2         3   -8.750000              -10.529772              -6.970228
+                            2         4   -8.900000              -10.679772              -7.120228
+                            2         5   -0.500000               -2.279772               1.279772
+                            3         4   -0.150000               -1.929772               1.629772
+                            3         5    8.250000                6.470228              10.029772
+                            4         5    8.400000                6.620228              10.179772
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Omnibus Analysis and Simple Main Effects Using Pooled Error                              5
+
+                                                   The GLM Procedure
+                                                  Least Squares Means       
+
+                                                                       Items
+                                           Age       Condition        LSMEAN
+                                           --------  -----------  ----------
+                                           Old       Adjective    11.0000000
+                                           Old       Counting      7.0000000
+                                           Old       Imagery      13.4000000
+                                           Old       Intentional  12.0000000
+                                           Old       Rhyming       6.9000000
+                                           Young     Adjective    14.8000000
+                                           Young     Counting      6.5000000
+                                           Young     Imagery      17.6000000
+                                           Young     Intentional  19.3000000
+                                           Young     Rhyming       7.6000000
+
+                                     Age*Condition Effect Sliced by Age for Items            
+
+                          Age             DF  Sum of Squares  Mean Square   F Value    Pr > F
+                          --------  --------  --------------  -----------  --------  --------
+                          Old              4      351.520000    87.880000     10.95    <.0001
+                          Young            4     1353.720000   338.430000     42.17    <.0001
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                              Omnibus Analysis and Simple Main Effects Using Pooled Error                              6
+
+                                                   The GLM Procedure
+                                                  Least Squares Means       
+
+                                                                       Items
+                                           Age       Condition        LSMEAN
+                                           --------  -----------  ----------
+                                           Old       Adjective    11.0000000
+                                           Old       Counting      7.0000000
+                                           Old       Imagery      13.4000000
+                                           Old       Intentional  12.0000000
+                                           Old       Rhyming       6.9000000
+                                           Young     Adjective    14.8000000
+                                           Young     Counting      6.5000000
+                                           Young     Imagery      17.6000000
+                                           Young     Intentional  19.3000000
+                                           Young     Rhyming       7.6000000
+
+                                   Age*Condition Effect Sliced by Condition for Items          
+
+                         Condition          DF  Sum of Squares  Mean Square   F Value    Pr > F
+                         -----------  --------  --------------  -----------  --------  --------
+                         Adjective           1       72.200000    72.200000      9.00    0.0035
+                         Counting            1        1.250000     1.250000      0.16    0.6940
+                         Imagery             1       88.200000    88.200000     10.99    0.0013
+                         Intentional         1      266.450000   266.450000     33.20    <.0001
+                         Rhyming             1        2.450000     2.450000      0.31    0.5820
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                           Comparing Oldsters with Youngsters                                          7
+
+                                                  The TTEST Procedure
+                                                    Variable:  Items
+
+                 Age         Method                N      Mean   Std Dev   Std Err   Minimum   Maximum
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Old                              50   10.0600    4.0072    0.5667    3.0000   23.0000
+                 Young                            50   13.1600    5.7865    0.8183    4.0000   22.0000
+                 Diff (1-2)  Pooled                    -3.1000    4.9770    0.9954                    
+                 Diff (1-2)  Satterthwaite             -3.1000              0.9954                    
+
+                 Age         Method             Mean     95% CL Mean       Std Dev    95% CL Std Dev  
+                 ----------  -------------  --------  --------  --------  --------  --------  --------
+                 Old                         10.0600    8.9212   11.1988    4.0072    3.3473    4.9935
+                 Young                       13.1600   11.5155   14.8045    5.7865    4.8337    7.2108
+                 Diff (1-2)  Pooled          -3.1000   -5.0754   -1.1246    4.9770    4.3672    5.7864
+                 Diff (1-2)  Satterthwaite   -3.1000   -5.0784   -1.1216                              
+
+                                 Method         Variances        DF   t Value  Pr > |t|
+                                 -------------  ---------  --------  --------  --------
+                                 Pooled         Equal            98     -3.11    0.0024
+                                 Satterthwaite  Unequal      87.209     -3.11    0.0025
+
+                                                 Equality of Variances              
+
+                                    Method      Num DF    Den DF   F Value    Pr > F
+                                    --------  --------  --------  --------  --------
+                                    Folded F        49        49      2.09    0.0114
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                           Comparing Oldsters with Youngsters                                          8
+
+                                           Obs      d      d_lower    d_upper
+
+                                            1     0.622    0.21896    1.02201
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                          Simple Main Effects of Recall Condition Using Individual Error Terms                         9
+
+
+------------------------------------------------------- Age=1 --------------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information                      
+
+                          Class        Levels  Values                                        
+                          ---------  --------  ----------------------------------------------
+                          Condition         5  Adjective Counting Imagery Intentional Rhyming
+
+                                         Number of Observations Read        50
+                                         Number of Observations Used        50
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                          Simple Main Effects of Recall Condition Using Individual Error Terms                        10
+
+------------------------------------------------------- Age=1 --------------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   4  351.5200000   87.8800000      9.08    <.0001
+                        Error                  45  435.3000000    9.6733333                    
+                        Corrected Total        49  786.8200000                                 
+
+                                                 Overall Noncentrality           
+
+                                       Min Var Unbiased Estimate  30.724         
+                                       Low MSE Estimate           29.295         
+                                       90% Confidence Limits      (13.825,59.848)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.45       
+                                         Omega-Square           0.39       
+                                         90% Confidence Limits  (0.22,0.54)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.446760   30.91648  3.110198    10.06000
+
+                           Source           DF    Type I SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           Condition         4  351.5200000   87.8800000      9.08    <.0001
+
+                                                Noncentrality Parameter               
+
+                                                                 90% Confidence Limits
+                                              Min Var                                 
+                                             Unbiased   Low MSE                       
+                                  Source     Estimate  Estimate                       
+                                  ---------  --------  --------  ----------  ---------
+                                  Condition      30.7      29.3        13.8       59.8
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                              Source      Eta-Square  Omega-Square                       
+                              ---------  -----------  ------------  ----------  ---------
+                              Condition       0.4468        0.3928      0.2166     0.5448
+
+                                            Partial Variation Accounted For              
+
+                                                                    90% Confidence Limits
+                                             Partial       Partial                       
+                               Source     Eta-Square  Omega-Square                       
+                               ---------  ----------  ------------  ----------  ---------
+                               Condition      0.4468        0.3928      0.2166     0.5448
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           Condition         4  351.5200000   87.8800000      9.08    <.0001
+
+                                                Noncentrality Parameter               
+
+                                                                 90% Confidence Limits
+                                              Min Var                                 
+                                             Unbiased   Low MSE                       
+                                  Source     Estimate  Estimate                       
+                                  ---------  --------  --------  ----------  ---------
+                                  Condition      30.7      29.3        13.8       59.8
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                              Source      Eta-Square  Omega-Square                       
+                              ---------  -----------  ------------  ----------  ---------
+                              Condition       0.4468        0.3928      0.2166     0.5448
+
+                                            Partial Variation Accounted For              
+
+                                                                    90% Confidence Limits
+                                             Partial       Partial                       
+                               Source     Eta-Square  Omega-Square                       
+                               ---------  ----------  ------------  ----------  ---------
+                               Condition      0.4468        0.3928      0.2166     0.5448
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                          Simple Main Effects of Recall Condition Using Individual Error Terms                        11
+
+------------------------------------------------------- Age=2 --------------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information                      
+
+                          Class        Levels  Values                                        
+                          ---------  --------  ----------------------------------------------
+                          Condition         5  Adjective Counting Imagery Intentional Rhyming
+
+                                         Number of Observations Read        50
+                                         Number of Observations Used        50
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                          Simple Main Effects of Recall Condition Using Individual Error Terms                        12
+
+------------------------------------------------------- Age=2 --------------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   4  1353.720000   338.430000     53.06    <.0001
+                        Error                  45   287.000000     6.377778                    
+                        Corrected Total        49  1640.720000                                 
+
+                                                 Overall Noncentrality           
+
+                                       Min Var Unbiased Estimate  198.82         
+                                       Low MSE Estimate           189.57         
+                                       90% Confidence Limits      (129.65,304.19)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.83       
+                                         Omega-Square           0.81       
+                                         90% Confidence Limits  (0.72,0.86)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.825077   19.19017  2.525426    13.16000
+
+                           Source           DF    Type I SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           Condition         4  1353.720000   338.430000     53.06    <.0001
+
+                                                Noncentrality Parameter               
+
+                                                                 90% Confidence Limits
+                                              Min Var                                 
+                                             Unbiased   Low MSE                       
+                                  Source     Estimate  Estimate                       
+                                  ---------  --------  --------  ----------  ---------
+                                  Condition       199       190         130        304
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                              Source      Eta-Square  Omega-Square                       
+                              ---------  -----------  ------------  ----------  ---------
+                              Condition       0.8251        0.8064      0.7217     0.8588
+
+                                            Partial Variation Accounted For              
+
+                                                                    90% Confidence Limits
+                                             Partial       Partial                       
+                               Source     Eta-Square  Omega-Square                       
+                               ---------  ----------  ------------  ----------  ---------
+                               Condition      0.8251        0.8064      0.7217     0.8588
+
+                           Source           DF  Type III SS  Mean Square   F Value    Pr > F
+                           ---------  --------  -----------  -----------  --------  --------
+                           Condition         4  1353.720000   338.430000     53.06    <.0001
+
+                                                Noncentrality Parameter               
+
+                                                                 90% Confidence Limits
+                                              Min Var                                 
+                                             Unbiased   Low MSE                       
+                                  Source     Estimate  Estimate                       
+                                  ---------  --------  --------  ----------  ---------
+                                  Condition       199       190         130        304
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                              Source      Eta-Square  Omega-Square                       
+                              ---------  -----------  ------------  ----------  ---------
+                              Condition       0.8251        0.8064      0.7217     0.8588
+
+                                            Partial Variation Accounted For              
+
+                                                                    90% Confidence Limits
+                                             Partial       Partial                       
+                               Source     Eta-Square  Omega-Square                       
+                               ---------  ----------  ------------  ----------  ---------
+                               Condition      0.8251        0.8064      0.7217     0.8588
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               13
+
+
+---------------------------------------------------- Condition=1 -----------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                             Class       Levels  Values   
+                                             --------  --------  ---------
+                                             Age              2  Old Young
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               14
+
+---------------------------------------------------- Condition=1 -----------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1   1.25000000   1.25000000      0.46    0.5045
+                        Error                  18  48.50000000   2.69444444                    
+                        Corrected Total        19  49.75000000                                 
+
+                                                 Overall Noncentrality        
+
+                                         Min Var Unbiased Estimate  -0.588    
+                                         Low MSE Estimate           -0.514    
+                                         90% Confidence Limits      (0,5.3477)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.03       
+                                         Omega-Square           -0.03      
+                                         90% Confidence Limits  (0.00,0.21)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.025126   24.31817  1.641476    6.750000
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            Age              1  1.25000000   1.25000000      0.46    0.5045
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age         -0.588    -0.514        0.00       5.35
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.0251       -0.0275      0.0000     0.2110
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.0251       -0.0275      0.0000     0.2110
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1   1.25000000   1.25000000      0.46    0.5045
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age         -0.588    -0.514        0.00       5.35
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.0251       -0.0275      0.0000     0.2110
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.0251       -0.0275      0.0000     0.2110
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               15
+
+---------------------------------------------------- Condition=2 -----------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                             Class       Levels  Values   
+                                             --------  --------  ---------
+                                             Age              2  Old Young
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               16
+
+---------------------------------------------------- Condition=2 -----------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1   2.45000000   2.45000000      0.59    0.4540
+                        Error                  18  75.30000000   4.18333333                    
+                        Corrected Total        19  77.75000000                                 
+
+                                                 Overall Noncentrality        
+
+                                         Min Var Unbiased Estimate  -0.479    
+                                         Low MSE Estimate           -0.419    
+                                         90% Confidence Limits      (0,5.7815)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.03       
+                                         Omega-Square           -0.02      
+                                         90% Confidence Limits  (0.00,0.22)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.031511   28.21131  2.045320    7.250000
+
+                            Source          DF   Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  ----------  -----------  --------  --------
+                            Age              1  2.45000000   2.45000000      0.59    0.4540
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age         -0.479    -0.419        0.00       5.78
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.0315       -0.0212      0.0000     0.2242
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.0315       -0.0212      0.0000     0.2242
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1   2.45000000   2.45000000      0.59    0.4540
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age         -0.479    -0.419        0.00       5.78
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.0315       -0.0212      0.0000     0.2242
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.0315       -0.0212      0.0000     0.2242
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               17
+
+---------------------------------------------------- Condition=3 -----------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                             Class       Levels  Values   
+                                             --------  --------  ---------
+                                             Age              2  Old Young
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               18
+
+---------------------------------------------------- Condition=3 -----------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1   72.2000000   72.2000000      7.85    0.0118
+                        Error                  18  165.6000000    9.2000000                    
+                        Corrected Total        19  237.8000000                                 
+
+                                                 Overall Noncentrality           
+
+                                       Min Var Unbiased Estimate  5.9758         
+                                       Low MSE Estimate           5.2289         
+                                       90% Confidence Limits      (0.9027,20.974)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.30       
+                                         Omega-Square           0.26       
+                                         90% Confidence Limits  (0.04,0.51)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.303616   23.51279  3.033150    12.90000
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  72.20000000  72.20000000      7.85    0.0118
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age           5.98      5.23       0.903       21.0
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.3036        0.2551      0.0432     0.5119
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.3036        0.2551      0.0432     0.5119
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  72.20000000  72.20000000      7.85    0.0118
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age           5.98      5.23       0.903       21.0
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.3036        0.2551      0.0432     0.5119
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.3036        0.2551      0.0432     0.5119
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               19
+
+---------------------------------------------------- Condition=4 -----------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                             Class       Levels  Values   
+                                             --------  --------  ---------
+                                             Age              2  Old Young
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               20
+
+---------------------------------------------------- Condition=4 -----------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1   88.2000000   88.2000000      6.54    0.0198
+                        Error                  18  242.8000000   13.4888889                    
+                        Corrected Total        19  331.0000000                                 
+
+                                                 Overall Noncentrality           
+
+                                       Min Var Unbiased Estimate  4.8122         
+                                       Low MSE Estimate           4.2107         
+                                       90% Confidence Limits      (0.5254,18.585)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.27       
+                                         Omega-Square           0.22       
+                                         90% Confidence Limits  (0.03,0.48)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.266465   23.69498  3.672722    15.50000
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  88.20000000  88.20000000      6.54    0.0198
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age           4.81      4.21       0.525       18.6
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.2665        0.2169      0.0256     0.4817
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.2665        0.2169      0.0256     0.4817
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  88.20000000  88.20000000      6.54    0.0198
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age           4.81      4.21       0.525       18.6
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.2665        0.2169      0.0256     0.4817
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.2665        0.2169      0.0256     0.4817
+
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               21
+
+---------------------------------------------------- Condition=5 -----------------------------------------------------
+                                                   The GLM Procedure
+                                                Class Level Information   
+
+                                             Class       Levels  Values   
+                                             --------  --------  ---------
+                                             Age              2  Old Young
+
+                                         Number of Observations Read        20
+                                         Number of Observations Used        20
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               22
+
+---------------------------------------------------- Condition=5 -----------------------------------------------------
+                                                   The GLM Procedure
+                                               Dependent Variable: Items                       
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   1  266.4500000  266.4500000     25.23    <.0001
+                        Error                  18  190.1000000   10.5611111                    
+                        Corrected Total        19  456.5500000                                 
+
+                                                 Overall Noncentrality          
+
+                                        Min Var Unbiased Estimate  21.426       
+                                        Low MSE Estimate           18.748       
+                                        90% Confidence Limits      (8.018,50.54)
+
+                                         Proportion of Variation Accounted for
+
+                                         Eta-Square             0.58       
+                                         Omega-Square           0.55       
+                                         90% Confidence Limits  (0.29,0.72)
+
+                                       R-Square  Coeff Var  Root MSE  Items Mean
+                                       --------  ---------  --------  ----------
+                                       0.583616   20.76541  3.249786    15.65000
+
+                            Source          DF    Type I SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  266.4500000  266.4500000     25.23    <.0001
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age           21.4      18.7        8.02       50.5
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.5836        0.5478      0.2862     0.7165
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.5836        0.5478      0.2862     0.7165
+
+                            Source          DF  Type III SS  Mean Square   F Value    Pr > F
+                            --------  --------  -----------  -----------  --------  --------
+                            Age              1  266.4500000  266.4500000     25.23    <.0001
+
+                                                Noncentrality Parameter              
+
+                                                                90% Confidence Limits
+                                             Min Var                                 
+                                            Unbiased   Low MSE                       
+                                  Source    Estimate  Estimate                       
+                                  --------  --------  --------  ----------  ---------
+                                  Age           21.4      18.7        8.02       50.5
+
+                                             Total Variation Accounted For               
+
+                                                                        Conservative
+                                                                    90% Confidence Limits
+                                         Semipartial   Semipartial                       
+                               Source     Eta-Square  Omega-Square                       
+                               --------  -----------  ------------  ----------  ---------
+                               Age            0.5836        0.5478      0.2862     0.7165
+
+                                            Partial Variation Accounted For             
+
+                                                                   90% Confidence Limits
+                                            Partial       Partial                       
+                               Source    Eta-Square  Omega-Square                       
+                               --------  ----------  ------------  ----------  ---------
+                               Age           0.5836        0.5478      0.2862     0.7165
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               23
+                                                        Counting
+
+                                                               d_
+                                           Obs          d    lower    d_upper
+
+                                            1     0.30321      .      1.18110
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               24
+                                                        Rhyming
+
+                                                               d_
+                                           Obs          d    lower    d_upper
+
+                                            1     0.34346      .      1.22237
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               25
+                                                       Adjective
+
+                                          Obs          d    d_lower    d_upper
+
+                                           1     1.25220    0.27190    2.20396
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               26
+                                                        Imagery
+
+                                          Obs          d    d_lower    d_upper
+
+                                           1     1.14487    0.17952    2.08336
+
+
+------------------------------------------------------------------------------------------------------------------------
+
+                                Simple Main Effects of Age Using Individual Error Terms                               27
+                                                      Intentional
+
+                                          Obs          d    d_lower    d_upper
+
+                                           1     2.24501    1.08716    3.36582
+
